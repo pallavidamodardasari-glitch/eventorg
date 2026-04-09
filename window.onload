@@ -1,0 +1,38 @@
+window.onload = () => {
+            populateRow('row1'); populateRow('row2');
+            updateHeaderUI();
+
+            // Auto-redirect temporarily disabled for testing:
+            // if (DB.getSession() && window.location.pathname.endsWith('login.html')) {
+            //     window.location.href = 'index.html';
+            // }
+
+            const cart = JSON.parse(localStorage.getItem('eventOrgCart')) || [];
+            const cartElement = document.getElementById('globalCartCount');
+            if(cartElement) cartElement.innerText = cart.length;
+
+            // Sync cart continuously
+            setInterval(syncCartToUser, 2000);
+        };
+        function updateGlobalCartCount() {
+    const cart = JSON.parse(localStorage.getItem('eventOrgCart')) || [];
+    // Sum up the quantities of all items
+    const count = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+    const badge = document.getElementById('globalCartCount');
+    if (badge) {
+        badge.innerText = count;
+    }
+}
+
+// Sidebar toggle function (needed for the ☰ button)
+function toggleMenu() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('menuOverlay');
+    if(sidebar && overlay) {
+        sidebar.classList.toggle('active');
+        overlay.classList.toggle('active');
+    }
+}
+
+// Run on page load
+window.addEventListener('load', updateGlobalCartCount);
